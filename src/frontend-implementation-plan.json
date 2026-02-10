@@ -1,0 +1,108 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Modern Dashboard redesign with Website Overview and new insight widgets",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Revamp DashboardTab layout and card hierarchy to feel significantly more modern while preserving existing dashboard content.",
+      "acceptanceCriteria": [
+        "DashboardTab remains the default/first tab content and continues to render without runtime errors.",
+        "Existing dashboard sections (summary cards, Recent Notes, Your Trackers) are still present, but the overall layout/visual treatment is noticeably upgraded (e.g., improved spacing, grouping, typographic hierarchy, and interaction states).",
+        "All changes are implemented using existing UI primitives/components (shadcn) and Tailwind utility classes; no edits are made to any immutable UI component sources."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/tabs/DashboardTab.tsx",
+          "operation": "modify",
+          "description": "Redesign the DashboardTab layout into a clearer, more modern hierarchy (e.g., a top ‘hero’ header area + multi-row responsive grid of cards) while keeping all existing sections (notes summary, trackers summary, recent notes, trackers list). Use shadcn-ui primitives (Card/Badge/Skeleton/etc.) composed with Tailwind utilities only; do not modify files under frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/dashboard/DashboardSectionHeader.tsx",
+          "operation": "create",
+          "description": "Create a small reusable section header component (title + supporting text + optional right-side slot) to enforce consistent hierarchy/spacing across Dashboard sections using shadcn-ui typography patterns and Tailwind utilities. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add a client-side Website Overview card showing hostname, origin, path, and a mount-refreshed 'Last updated' timestamp.",
+      "acceptanceCriteria": [
+        "Dashboard shows a clearly labeled “Website Overview” (or equivalent) card/section.",
+        "The section displays: window.location.hostname, window.location.origin, and window.location.pathname (or an equivalent readable representation).",
+        "A “Last updated” time is shown and updates on Dashboard mount/refresh (client-side).",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/dashboard/WebsiteOverviewCard.tsx",
+          "operation": "create",
+          "description": "Implement a ‘Website Overview’ dashboard card that reads window.location.hostname/origin/pathname on the client and sets a 'Last updated' timestamp on mount (useEffect). Present values in a readable, copy-friendly layout using shadcn-ui Card and Tailwind. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/tabs/DashboardTab.tsx",
+          "operation": "modify",
+          "description": "Wire the new WebsiteOverviewCard into the DashboardTab in a prominent, clearly labeled position consistent with the new dashboard hierarchy. Use shadcn-ui Card composition and Tailwind utilities. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add new dashboard widgets for authentication context and tracker-history-derived productivity insights using existing app data only.",
+      "acceptanceCriteria": [
+        "Dashboard displays an authentication status widget that correctly reflects whether the current identity principal is anonymous.",
+        "When authenticated, Dashboard displays a shortened principal string (e.g., first N chars + ellipsis) without breaking layout.",
+        "Dashboard displays at least one insight computed from tracker histories (using existing canister data via current query patterns), and it renders a loading/skeleton state while fetching.",
+        "No third-party analytics or external network calls are added to compute website metrics."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDashboardInsights.ts",
+          "operation": "create",
+          "description": "Create a dashboard-focused hook that derives: (1) authentication status and principal preview from useInternetIdentity, and (2) at least one tracker-history insight (e.g., total check-ins across all trackers in the last 7 days and/or most active tracker) by fetching tracker histories via the existing backend actor methods used in current query patterns. Expose loading/error states for skeleton rendering."
+        },
+        {
+          "path": "frontend/src/components/dashboard/AuthStatusCard.tsx",
+          "operation": "create",
+          "description": "Add an ‘Authentication’ dashboard card that shows Authenticated vs Anonymous and, when authenticated, a shortened principal preview that truncates safely. Use shadcn-ui Card/Badge and Tailwind for consistent spacing and readable truncation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/dashboard/TrackerInsightsCard.tsx",
+          "operation": "create",
+          "description": "Add a tracker-insights dashboard card that renders at least one tracker-history-derived insight (e.g., check-ins last 7 days across all trackers and/or most active tracker). Include a Skeleton state while histories are being fetched. Use shadcn-ui Card and Skeleton; no external analytics/services. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/tabs/DashboardTab.tsx",
+          "operation": "modify",
+          "description": "Integrate the new AuthStatusCard and TrackerInsightsCard into the dashboard grid, ensuring they coexist with existing content and match the redesigned hierarchy. Use the useDashboardInsights hook to power these widgets and show skeletons during loading. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a consistent, non-blue/purple-dominant theme direction to the Dashboard redesign with accessible interaction states in light/dark modes.",
+      "acceptanceCriteria": [
+        "Dashboard styling follows a consistent theme (colors, elevation, borders, and typography) across all dashboard cards/sections.",
+        "The chosen theme is not primarily blue/purple in its default appearance (it may still reflect user theme customization if changed in Settings).",
+        "Interactive elements on the Dashboard (cards, list items, buttons if added) have consistent hover/focus states and remain accessible/readable in both light and dark modes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add Dashboard-scoped CSS variables/classes (e.g., a wrapper class that sets warm neutral surfaces and neon-lime + coral accents) so the Dashboard can have a coherent look without changing global theme tokens. Ensure dark-mode variants are supported and text remains readable."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme colors to include Dashboard-scoped tokens backed by the new CSS variables (e.g., dashboard surface/border/accent colors) so Dashboard styling can be consistent and avoid blue/purple dominance while still using Tailwind utilities."
+        },
+        {
+          "path": "frontend/src/tabs/DashboardTab.tsx",
+          "operation": "modify",
+          "description": "Wrap Dashboard content in the new dashboard theme scope class and standardize card treatments (borders, glass/blur, hover/focus states) across all sections and widgets, ensuring accessible contrast in both light and dark modes. Use shadcn-ui components via composition only; do not edit frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,2 +1,3 @@
-# make-the-dashboard-cooler-and-add-more-website-related-information-panels
-Exported from Caffeine project: Make the Dashboard cooler and add more website-related information panels
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

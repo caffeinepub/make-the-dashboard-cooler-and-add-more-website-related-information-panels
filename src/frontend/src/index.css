@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Bright, vibrant color palette with high saturation */
+        --background: 0.98 0.02 200;
+        --foreground: 0.20 0.03 240;
+        --card: 1 0.01 200;
+        --card-foreground: 0.20 0.03 240;
+        --popover: 1 0.01 200;
+        --popover-foreground: 0.20 0.03 240;
+        /* Vibrant cyan-blue primary */
+        --primary: 0.65 0.24 220;
+        --primary-foreground: 0.98 0.01 220;
+        /* Bright purple secondary */
+        --secondary: 0.75 0.20 290;
+        --secondary-foreground: 0.98 0.01 290;
+        --muted: 0.94 0.03 240;
+        --muted-foreground: 0.50 0.04 240;
+        /* Vibrant pink accent */
+        --accent: 0.70 0.25 340;
+        --accent-foreground: 0.98 0.01 340;
+        --destructive: 0.60 0.26 20;
+        --destructive-foreground: 0.98 0.01 20;
+        --border: 0.88 0.04 240;
+        --input: 0.88 0.04 240;
+        --ring: 0.65 0.24 220;
+        --chart-1: 0.65 0.24 220;
+        --chart-2: 0.70 0.22 290;
+        --chart-3: 0.68 0.25 340;
+        --chart-4: 0.72 0.23 160;
+        --chart-5: 0.65 0.20 50;
+        /* Ambient background colors */
+        --ambient-1: 0.75 0.20 220;
+        --ambient-2: 0.70 0.22 290;
+        --ambient-3: 0.68 0.25 340;
+        /* Dashboard-specific tokens - warm neutrals with neon-lime accent */
+        --dashboard-surface: 0.96 0.01 80;
+        --dashboard-border: 0.85 0.02 80;
+        --dashboard-accent: 0.72 0.20 130;
+    }
+
+    .dark {
+        --background: 0.18 0.03 240;
+        --foreground: 0.95 0.02 240;
+        --card: 0.22 0.03 240;
+        --card-foreground: 0.95 0.02 240;
+        --popover: 0.20 0.03 240;
+        --popover-foreground: 0.95 0.02 240;
+        --primary: 0.70 0.22 220;
+        --primary-foreground: 0.15 0.03 220;
+        --secondary: 0.75 0.18 290;
+        --secondary-foreground: 0.15 0.03 290;
+        --muted: 0.28 0.03 240;
+        --muted-foreground: 0.65 0.04 240;
+        --accent: 0.65 0.22 340;
+        --accent-foreground: 0.95 0.02 340;
+        --destructive: 0.65 0.24 20;
+        --destructive-foreground: 0.95 0.02 20;
+        --border: 0.32 0.04 240;
+        --input: 0.32 0.04 240;
+        --ring: 0.70 0.22 220;
+        --chart-1: 0.70 0.22 220;
+        --chart-2: 0.75 0.18 290;
+        --chart-3: 0.65 0.22 340;
+        --chart-4: 0.72 0.20 160;
+        --chart-5: 0.68 0.18 50;
+        /* Ambient background colors for dark mode */
+        --ambient-1: 0.35 0.15 220;
+        --ambient-2: 0.32 0.14 290;
+        --ambient-3: 0.30 0.16 340;
+        /* Dashboard-specific tokens for dark mode */
+        --dashboard-surface: 0.25 0.02 240;
+        --dashboard-border: 0.35 0.03 240;
+        --dashboard-accent: 0.75 0.22 130;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+    
+    /* Motion utilities with reduced-motion support */
+    .animate-lift {
+        @apply transition-all duration-200 ease-out;
+    }
+    
+    .animate-lift:hover {
+        @apply -translate-y-1 shadow-lg;
+    }
+    
+    .animate-press:active {
+        @apply scale-95;
+    }
+    
+    .animate-glow {
+        @apply transition-all duration-300 ease-out;
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+    }
+    
+    .animate-slide-up {
+        animation: slideUp 0.4s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Disable animations for users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .animate-lift,
+        .animate-lift:hover,
+        .animate-press:active,
+        .animate-glow,
+        .animate-fade-in,
+        .animate-slide-up {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+        }
+    }
+}

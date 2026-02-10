@@ -1,0 +1,84 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-revamp-the-dashboard-tab-ui-to-feel-significantly-more-modern-and-visually-engaging-a-lot-cooler-with-a-clearer-hierarchy-and-more-compelling-presentation-of-information-while-keeping-the-existing-content-notes-summary-trackers-summary-recent-notes-trackers-list",
+      "featureTitle": "Revamp the Dashboard tab UI to feel significantly more modern and visually engaging (“a lot cooler”), with a clearer hierarchy and more compelling presentation of information while keeping the existing content (notes summary, trackers summary, recent notes, trackers list).",
+      "files": [
+        "frontend/src/components/dashboard/DashboardSectionHeader.tsx",
+        "frontend/src/tabs/DashboardTab.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-new-website-overview-section-to-the-dashboard-that-displays-website-app-context-information-available-on-the-client-including-at-minimum-current-hostname-full-origin-protocol-host-current-path-and-a-last-updated-timestamp-that-refreshes-when-the-dashboard-mounts",
+      "featureTitle": "Add a new “Website Overview” section to the Dashboard that displays website/app context information available on the client, including at minimum: current hostname, full origin (protocol + host), current path, and a “Last updated” timestamp that refreshes when the Dashboard mounts.",
+      "files": [
+        "frontend/src/components/dashboard/WebsiteOverviewCard.tsx",
+        "frontend/src/tabs/DashboardTab.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-more-dashboard-widgets-that-summarize-user-account-context-and-productivity-insights-derived-from-existing-data-notes-trackers-tracker-histories-without-introducing-external-analytics-services-these-widgets-should-include-at-minimum-authentication-status-authenticated-vs-anonymous-principal-short-preview-when-authenticated-and-at-least-one-tracker-history-derived-insight-e-g-number-of-check-ins-in-the-last-7-days-across-all-trackers-or-most-active-tracker-in-last-7-days",
+      "featureTitle": "Add more dashboard widgets that summarize user/account context and productivity insights derived from existing data (notes, trackers, tracker histories) without introducing external analytics services. These widgets should include at minimum: authentication status (Authenticated vs Anonymous), principal short preview when authenticated, and at least one tracker-history-derived insight (e.g., number of check-ins in the last 7 days across all trackers, or “most active tracker” in last 7 days).",
+      "files": [
+        "frontend/src/components/dashboard/AuthStatusCard.tsx",
+        "frontend/src/components/dashboard/TrackerInsightsCard.tsx",
+        "frontend/src/hooks/useDashboardInsights.ts",
+        "frontend/src/tabs/DashboardTab.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-one-coherent-visual-theme-direction-to-the-dashboard-redesign-and-enforce-it-consistently-across-dashboard-sections-e-g-a-glassmorphism-on-warm-dark-neutrals-with-neon-lime-coral-accents-aesthetic-avoiding-a-blue-purple-dominant-look",
+      "featureTitle": "Apply one coherent visual theme direction to the Dashboard redesign and enforce it consistently across Dashboard sections (e.g., a ‘glassmorphism on warm dark neutrals with neon-lime + coral accents’ aesthetic), avoiding a blue/purple-dominant look.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/tabs/DashboardTab.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

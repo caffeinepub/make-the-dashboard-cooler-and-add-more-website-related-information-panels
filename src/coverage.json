@@ -1,0 +1,97 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T23:55:28.206Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-4",
+        "summary": "Revamp the Dashboard tab UI to feel significantly more modern and visually engaging (“a lot cooler”), with a clearer hierarchy and more compelling presentation of information while keeping the existing content (notes summary, trackers summary, recent notes, trackers list).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/tabs/DashboardTab.tsx",
+          "frontend/src/components/dashboard/DashboardSectionHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/tabs/DashboardTab.tsx",
+          "frontend/src/components/dashboard/DashboardSectionHeader.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Add a new “Website Overview” section to the Dashboard that displays website/app context information available on the client, including at minimum: current hostname, full origin (protocol + host), current path, and a “Last updated” timestamp that refreshes when the Dashboard mounts.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/dashboard/WebsiteOverviewCard.tsx",
+          "frontend/src/tabs/DashboardTab.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/dashboard/WebsiteOverviewCard.tsx",
+          "frontend/src/tabs/DashboardTab.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Add more dashboard widgets that summarize user/account context and productivity insights derived from existing data (notes, trackers, tracker histories) without introducing external analytics services. These widgets should include at minimum: authentication status (Authenticated vs Anonymous), principal short preview when authenticated, and at least one tracker-history-derived insight (e.g., number of check-ins in the last 7 days across all trackers, or “most active tracker” in last 7 days).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useDashboardInsights.ts",
+          "frontend/src/components/dashboard/AuthStatusCard.tsx",
+          "frontend/src/components/dashboard/TrackerInsightsCard.tsx",
+          "frontend/src/tabs/DashboardTab.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useDashboardInsights.ts",
+          "frontend/src/components/dashboard/AuthStatusCard.tsx",
+          "frontend/src/components/dashboard/TrackerInsightsCard.tsx",
+          "frontend/src/tabs/DashboardTab.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Apply one coherent visual theme direction to the Dashboard redesign and enforce it consistently across Dashboard sections (e.g., a ‘glassmorphism on warm dark neutrals with neon-lime + coral accents’ aesthetic), avoiding a blue/purple-dominant look.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/tabs/DashboardTab.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/tabs/DashboardTab.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/dashboard/AuthStatusCard.tsx",
+    "frontend/src/components/dashboard/DashboardSectionHeader.tsx",
+    "frontend/src/components/dashboard/TrackerInsightsCard.tsx",
+    "frontend/src/components/dashboard/WebsiteOverviewCard.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useDashboardInsights.ts",
+    "frontend/src/index.css",
+    "frontend/src/tabs/DashboardTab.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

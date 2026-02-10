@@ -1,0 +1,93 @@
+{
+  "kind": "build_request",
+  "title": "Make the Dashboard cooler and add more website-related information panels",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "text": "Revamp the Dashboard tab UI to feel significantly more modern and visually engaging (“a lot cooler”), with a clearer hierarchy and more compelling presentation of information while keeping the existing content (notes summary, trackers summary, recent notes, trackers list).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "make the dashboard a lot cooler and make it have more things to display including things about the website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "DashboardTab remains the default/first tab content and continues to render without runtime errors.",
+        "Existing dashboard sections (summary cards, Recent Notes, Your Trackers) are still present, but the overall layout/visual treatment is noticeably upgraded (e.g., improved spacing, grouping, typographic hierarchy, and interaction states).",
+        "All changes are implemented using existing UI primitives/components (shadcn) and Tailwind utility classes; no edits are made to any immutable UI component sources."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a new “Website Overview” section to the Dashboard that displays website/app context information available on the client, including at minimum: current hostname, full origin (protocol + host), current path, and a “Last updated” timestamp that refreshes when the Dashboard mounts.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "including things about the website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows a clearly labeled “Website Overview” (or equivalent) card/section.",
+        "The section displays: window.location.hostname, window.location.origin, and window.location.pathname (or an equivalent readable representation).",
+        "A “Last updated” time is shown and updates on Dashboard mount/refresh (client-side).",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add more dashboard widgets that summarize user/account context and productivity insights derived from existing data (notes, trackers, tracker histories) without introducing external analytics services. These widgets should include at minimum: authentication status (Authenticated vs Anonymous), principal short preview when authenticated, and at least one tracker-history-derived insight (e.g., number of check-ins in the last 7 days across all trackers, or “most active tracker” in last 7 days).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "make it have more things to display"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays an authentication status widget that correctly reflects whether the current identity principal is anonymous.",
+        "When authenticated, Dashboard displays a shortened principal string (e.g., first N chars + ellipsis) without breaking layout.",
+        "Dashboard displays at least one insight computed from tracker histories (using existing canister data via current query patterns), and it renders a loading/skeleton state while fetching.",
+        "No third-party analytics or external network calls are added to compute website metrics."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply one coherent visual theme direction to the Dashboard redesign and enforce it consistently across Dashboard sections (e.g., a ‘glassmorphism on warm dark neutrals with neon-lime + coral accents’ aesthetic), avoiding a blue/purple-dominant look.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard styling follows a consistent theme (colors, elevation, borders, and typography) across all dashboard cards/sections.",
+        "The chosen theme is not primarily blue/purple in its default appearance (it may still reflect user theme customization if changed in Settings).",
+        "Interactive elements on the Dashboard (cards, list items, buttons if added) have consistent hover/focus states and remain accessible/readable in both light and dark modes."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (compose them only).",
+    "Do not edit frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx (immutable paths).",
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not add external databases, third-party analytics, or external service integrations to obtain “website metrics.”"
+  ],
+  "nonGoals": [
+    "Adding real-time analytics, live visitor counts, or traffic metrics from external sources.",
+    "Adding third-party authentication providers (only Internet Identity supported).",
+    "Major data model migrations for notes/trackers (e.g., adding note timestamps) unless strictly necessary for the requested dashboard widgets."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
